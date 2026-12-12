@@ -1,0 +1,128 @@
+import type { Service } from '@/lib/types'
+
+/** Teks dari Layanan.dc.html, teaser dari Main.dc.html dan M-Beranda.dc.html. */
+export const services: Service[] = [
+  {
+    slug: 'full',
+    no: '01',
+    name: 'Full Planning dan Design',
+    teaser: 'Dari konsep, vendor, sampai rundown. Satu tim untuk semuanya.',
+    teaserShort: 'Satu tim untuk semuanya.',
+    summary:
+      'Kami memegang seluruh perencanaan: konsep visual, pemilihan venue, kurasi vendor, anggaran, sampai rundown hari H. Keluarga cukup memutuskan, tanpa harus menjadi panitia.',
+    fit: 'Keluarga yang ingin satu tim memegang semuanya.',
+    includes: [
+      'Konsep, moodboard, dan denah ruang',
+      'Pencarian venue sesuai jumlah tamu',
+      'Kurasi dan negosiasi vendor',
+      'Pengelolaan anggaran dan jadwal bayar',
+      'Rundown dan koordinasi hari H',
+    ],
+    scale: 'Skala: 100 sampai 2.000 tamu',
+    image: '/images/layanan/layanan-full.webp',
+    imageAlt: 'Meja resepsi ballroom tertata lengkap, lilin dan bunga putih rendah',
+    detailImage: '/images/layanan/layanan-full-detail.webp',
+    detailAlt: 'Detail kartu nama meja',
+  },
+  {
+    slug: 'destinasi',
+    no: '02',
+    name: 'Destination Wedding',
+    teaser: 'Bali, Lombok, dan Labuan Bajo, termasuk perjalanan dan akomodasi tamu.',
+    teaserShort: 'Bali, Lombok, dan Labuan Bajo.',
+    summary:
+      'Menikah di Bali, Lombok, atau Labuan Bajo tanpa harus mengurusnya dari jauh. Tim inti kami tiba lebih dulu, dan vendor setempat kami pilih dan uji sendiri.',
+    fit: 'Pasangan yang ingin merayakan bersama tamu terdekat di luar kota.',
+    includes: [
+      'Survei lokasi bersama keluarga',
+      'Izin venue dan upacara',
+      'Perjalanan dan akomodasi tamu',
+      'Vendor setempat yang sudah kami uji',
+      'Rencana cadangan cuaca',
+    ],
+    scale: 'Skala: 50 sampai 300 tamu',
+    image: '/images/layanan/layanan-destinasi.webp',
+    imageAlt: 'Altar sederhana menghadap laut di tebing, senja',
+    detailImage: '/images/layanan/layanan-destinasi-detail.webp',
+    detailAlt: 'Tiket dan kunci kamar tamu',
+  },
+  {
+    slug: 'adat',
+    no: '03',
+    name: 'Adat Megah',
+    teaser: 'Jawa dan Sunda dengan tata cara lengkap, ditata untuk skala besar.',
+    teaserShort: 'Jawa dan Sunda untuk skala besar.',
+    summary:
+      'Siraman, midodareni, panggih, atau rangkaian adat Sunda dijalankan lengkap dan tertib, ditata agar tetap khidmat walau tamu ribuan.',
+    fit: 'Keluarga yang ingin adat tetap utuh walau acaranya besar.',
+    includes: [
+      'Koordinasi pemaes dan pranata acara',
+      'Rundown prosesi per menit',
+      'Gladi bersama keluarga inti',
+      'Barisan keluarga dan among tamu',
+      'Desain pelaminan dan ruang prosesi',
+    ],
+    scale: 'Skala: 300 sampai 2.000 tamu',
+    image: '/images/layanan/layanan-adat.webp',
+    imageAlt: 'Pengantin adat Jawa berbusana basahan saat prosesi panggih',
+    detailImage: '/images/layanan/layanan-adat-detail.webp',
+    detailAlt: 'Detail ronce melati dan keris',
+  },
+  {
+    slug: 'intimate',
+    no: '04',
+    name: 'Intimate Wedding',
+    teaser: 'Di bawah 150 tamu, dengan perhatian yang sama besarnya.',
+    teaserShort: 'Di bawah 150 tamu.',
+    summary:
+      'Acara kecil membutuhkan perhatian yang sama. Kami merancang ruang, meja, dan alur yang membuat setiap tamu merasa diundang secara pribadi.',
+    fit: 'Pasangan yang memilih tamu sedikit dan suasana dekat.',
+    includes: [
+      'Desain meja dan ruang',
+      'Kurasi menu bersama katering',
+      'Alur acara tanpa jeda kosong',
+      'Dokumentasi yang tidak mengganggu',
+      'Koordinasi tamu satu per satu',
+    ],
+    scale: 'Skala: 20 sampai 150 tamu',
+    image: '/images/layanan/layanan-intimate.webp',
+    imageAlt: 'Meja makan panjang untuk 40 tamu di taman villa, malam',
+    detailImage: '/images/layanan/layanan-intimate-detail.webp',
+    detailAlt: 'Piring dan serbet linen',
+  },
+  {
+    slug: 'lamaran',
+    no: '05',
+    name: 'Lamaran',
+    teaser: 'Pertemuan dua keluarga yang tertata dan hangat.',
+    teaserShort: 'Pertemuan dua keluarga yang tertata.',
+    summary:
+      'Pertemuan pertama dua keluarga besar ditata agar khidmat dan hangat, dengan susunan acara yang menghormati kebiasaan masing-masing.',
+    fit: 'Keluarga yang ingin lamaran tertib, sementara tuan rumah tetap bisa menyambut tamu.',
+    includes: [
+      'Susunan acara dan juru bicara',
+      'Penataan seserahan',
+      'Dekorasi ruang keluarga',
+      'Konsumsi dan penerimaan tamu',
+      'Dokumentasi',
+    ],
+    scale: 'Skala: 30 sampai 150 tamu',
+    image: '/images/layanan/layanan-lamaran.webp',
+    imageAlt: 'Dua keluarga duduk berhadapan di ruang tamu, seserahan tertata',
+    detailImage: '/images/layanan/layanan-lamaran-detail.webp',
+    detailAlt: 'Kotak seserahan dari dekat',
+  },
+]
+
+export const servicesPage = {
+  eyebrow: 'Layanan',
+  title: 'Setiap skala, dijaga dengan cara yang sama.',
+  sub: 'Dari lamaran 60 tamu sampai resepsi 2.000 tamu, perhatian kami tetap sama.',
+  anchors: [
+    { href: '#full', label: '01 Full Planning' },
+    { href: '#destinasi', label: '02 Destination' },
+    { href: '#adat', label: '03 Adat Megah' },
+    { href: '#intimate', label: '04 Intimate' },
+    { href: '#lamaran', label: '05 Lamaran' },
+  ],
+}

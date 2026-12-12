@@ -1,0 +1,528 @@
+@import 'tailwindcss';
+
+/* ---------- Font display (PRD 5.2). Self-host dari public/fonts, hanya weight 200 yang di-preload di layout. ---------- */
+@font-face {
+  font-family: 'Noto Serif Display';
+  src: url('/fonts/NotoSerifDisplay-200-normal.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif Display';
+  src: url('/fonts/NotoSerifDisplay-300-normal.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif Display';
+  src: url('/fonts/NotoSerifDisplay-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif Display';
+  src: url('/fonts/NotoSerifDisplay-300-italic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif Display';
+  src: url('/fonts/NotoSerifDisplay-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Token Ikrar (PRD 5.1) ---------- */
+@theme {
+  --color-plum-900: #2b1a26;
+  --color-plum-800: #3a2433;
+  --color-plum-700: #4e3245;
+  --color-champagne: #c9b38a;
+  --color-on-plum: #f5f2f4;
+  --color-on-plum-muted: #b9aab4;
+  --color-on-plum-soft: #e6dee3;
+  --color-white: #ffffff;
+  --color-mist: #f4f4f6;
+  --color-ink: #1e1a1d;
+  --color-ink-muted: #5e5a60;
+  --color-line: #e4e2e6;
+  --color-line-mist: #dcd9df;
+  --color-logo: #2b1a26;
+  --color-logo-light: #f5f2f4;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-clip: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-display: 'Noto Serif Display', Georgia, serif;
+}
+
+/* ---------- Dasar ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    interpolate-size: allow-keywords;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* Fokus terlihat: garis 1 px, offset 3 px. Plum di latar terang, champagne di latar plum (PRD 10). */
+  :focus-visible {
+    outline: 1px solid var(--color-plum-900);
+    outline-offset: 3px;
+  }
+  [data-tone='dark'] :focus-visible,
+  .on-dark :focus-visible {
+    outline-color: var(--color-champagne);
+  }
+  ::selection {
+    background: var(--color-plum-900);
+    color: var(--color-on-plum);
+  }
+  [id] {
+    scroll-margin-top: 120px;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+}
+
+/* ---------- Layout (PRD 5.3) ---------- */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(1312px + 2 * 64px);
+  padding-inline: 24px;
+  @media (min-width: 1024px) {
+    padding-inline: 64px;
+  }
+}
+@utility section-y {
+  padding-block: 56px;
+  @media (min-width: 1024px) {
+    padding-block: 96px;
+  }
+}
+
+/* ---------- Tipografi (PRD 5.2). Weight 200/300 hanya dipakai di ukuran 48 px ke atas. ---------- */
+@utility t-display-hero {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 300;
+  @media (min-width: 1024px) {
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 200;
+  }
+}
+@utility t-display-page {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  @media (min-width: 1024px) {
+    font-size: var(--display, 88px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 200;
+  }
+}
+@utility t-h2 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  @media (min-width: 1024px) {
+    font-size: var(--h2, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+}
+@utility t-num {
+  font-family: var(--font-display);
+  font-size: 112px;
+  line-height: 0.85;
+  font-weight: 200;
+  @media (min-width: 1024px) {
+    font-size: 160px;
+    line-height: 0.9;
+  }
+}
+@utility t-h3 {
+  font-family: var(--font-display);
+  font-size: var(--h3-sm, 22px);
+  line-height: 1.2;
+  font-weight: 400;
+  @media (min-width: 1024px) {
+    font-size: var(--h3, 28px);
+  }
+}
+@utility t-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 400;
+  @media (min-width: 1024px) {
+    font-size: var(--quote, 40px);
+    line-height: 1.25;
+  }
+}
+@utility t-eyebrow {
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  @media (min-width: 1024px) {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+  }
+}
+@utility t-body {
+  font-size: 16px;
+  line-height: 1.65;
+  @media (min-width: 1024px) {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+}
+@utility t-small {
+  font-size: 13px;
+  line-height: 1.6;
+  @media (min-width: 1024px) {
+    font-size: 14px;
+  }
+}
+@utility t-btn {
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  @media (min-width: 1024px) {
+    letter-spacing: 0.16em;
+  }
+}
+
+/* Logo All Fill Dev: mask PNG, warna mengikuti currentColor. */
+.afd-logo-mark {
+  display: block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+  mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+}
+
+/* ---------- Motion ----------
+ * Elemen pemicu memakai `data-rv`. MotionRoot menambah `data-in` sekali saat 20% elemen masuk layar.
+ * Penyembunyi hanya aktif saat <html> punya kelas `armed` (dipasang sebelum paint, tidak saat reduced motion),
+ * jadi konten tetap terlihat bila JS gagal. Jangan menyarangkan [data-rv] di dalam [data-rv].
+ */
+@layer components {
+  /* fade: muncul dan naik sedikit. */
+  .rv-fade {
+    transition:
+      opacity 1s var(--ease-out) var(--d, 0ms),
+      transform 1.1s var(--ease-out) var(--d, 0ms);
+  }
+  .armed .rv-fade:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  /* text: mask per baris (.ln > span). */
+  .ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .ln > span {
+    display: inline-block;
+    transition: transform 1.25s var(--ease-expo) var(--d, 0ms);
+  }
+  .armed .rv-text:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) .ln > span {
+    transform: translateY(110%);
+  }
+
+  /* image: clip dari bawah, foto turun skala 1.15 ke 1.
+   * Clip dipasang di anak (.rv-clip), bukan di elemen [data-rv]: clip-path pada target membuat
+   * IntersectionObserver menganggap luasnya 0 sehingga data-in tidak pernah terpasang. */
+  .rv-clip {
+    transition: clip-path 1.4s var(--ease-clip) var(--d, 0ms);
+  }
+  .rv-image .zm {
+    transition: transform 1.8s var(--ease-out) var(--d, 0ms);
+  }
+  .armed .rv-image:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) .rv-clip {
+    clip-path: inset(100% 0 0 0);
+  }
+  .armed .rv-image:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) .zm {
+    transform: scale(1.15);
+  }
+
+  /* line: garis pemisah tergambar dari kiri. */
+  .rv-line {
+    transform-origin: left;
+    transition: transform 1.4s var(--ease-out) var(--d, 0ms);
+  }
+  .armed .rv-line:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) {
+    transform: scaleX(0);
+  }
+
+  /* draw: garis progres proses, mengisi sampai --to. */
+  .rv-draw {
+    transform-origin: left;
+    transition: transform 1.8s var(--ease-out) 0.3s;
+  }
+  .armed .rv-draw:is([data-rv]:not([data-in]), [data-rv]:not([data-in]) *) {
+    transform: scaleX(0);
+  }
+
+  /* Animasi saat halaman dimuat (hero). Berjalan tanpa JS. */
+  .load-ln > span {
+    animation: ln-up 1.4s var(--ease-expo) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .load-up {
+    animation: up 1.1s var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .load-fade {
+    animation: fade 1.2s var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .load-zoom {
+    animation: zoom-out 2.4s var(--ease-out) both;
+  }
+
+  /* Hover foto: zoom pelan. */
+  .hz .zm {
+    transition: transform 1.2s var(--ease-out);
+  }
+  .hz:hover .zm {
+    transform: scale(1.04);
+  }
+
+  /* Tautan bergaris bawah yang memendek saat hover. */
+  .lnk {
+    display: inline-block;
+    padding-bottom: 6px;
+    background: linear-gradient(var(--lnk-line, currentColor), var(--lnk-line, currentColor)) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out);
+  }
+  .lnk:hover {
+    background-size: 40% 1px;
+  }
+
+  /* Nav header: garis bawah tergambar saat hover, tetap saat aktif. */
+  .nl {
+    background: linear-gradient(var(--nl-line, currentColor), var(--nl-line, currentColor)) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out);
+  }
+  .nl:hover,
+  .nl[aria-current='page'] {
+    background-size: 100% 1px;
+  }
+
+  /* Tombol: panah bergeser. */
+  .btn svg {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Crossfade (slider, foto layanan, testimoni). */
+  .xf {
+    transition:
+      opacity var(--xf, 1.6s) var(--ease-out),
+      visibility var(--xf, 1.6s);
+  }
+  .xf:not(.on) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Accordion dengan grid rows. */
+  .acc {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease-out);
+  }
+  .acc.open {
+    grid-template-rows: 1fr;
+  }
+  .acc > div {
+    overflow: hidden;
+  }
+  .pm {
+    transition: transform 0.5s var(--ease-out);
+  }
+  .open-q .pm {
+    transform: rotate(45deg);
+  }
+
+  /* Parallax (PRD 8) dengan animation-timeline: view(). Mati di bawah 768 px dan saat reduced motion.
+   * Penting: induk elemen parallax tidak boleh overflow hidden/auto (itu membuat scroll container baru
+   * sehingga timeline view() macet). Pakai overflow-clip.
+   * .plx   : foto sedikit diperbesar lalu digeser --plx persen (untuk foto dalam bingkai).
+   * .plx-y : hanya digeser --plx persen tanpa skala (untuk lapisan yang sudah lebih tinggi dari bingkainya, atau teks). */
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .plx,
+      .plx-y {
+        animation: plx linear both;
+        animation-timeline: view();
+        animation-range: cover;
+      }
+      .plx-y {
+        animation-name: plx-y;
+      }
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes ln-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes zoom-out {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes plx {
+  from {
+    transform: translateY(calc(var(--plx, 6) * -1%)) scale(1.12);
+  }
+  to {
+    transform: translateY(calc(var(--plx, 6) * 1%)) scale(1.12);
+  }
+}
+@keyframes plx-y {
+  from {
+    transform: translateY(calc(var(--plx, 10) * -1%));
+  }
+  to {
+    transform: translateY(calc(var(--plx, 10) * 1%));
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-in {
+  animation: page-in 0.6s var(--ease-out) both;
+}
+@keyframes seg {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ShowcaseCTA (disalin dari tema showcase lain). */
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.25, 1.6);
+    opacity: 0;
+  }
+}
+.wa-ring {
+  animation: wa-ring 1.8s ease-out infinite;
+}
+
+/* Reduced motion: tidak ada gerak, hanya fade singkat (PRD 11 butir 8). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-property: opacity, visibility !important;
+    transition-duration: 0.2s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .page-in {
+    animation: page-in 0.2s linear both !important;
+  }
+}
