@@ -1,0 +1,44 @@
+name: afd-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        description: Deployment id
+        required: true
+      build_token:
+        description: One-time build token
+        required: true
+      control_url:
+        description: Control plane base URL
+        required: true
+
+run-name: afd-build ${{ inputs.deployment_id }}
+
+concurrency:
+  group: afd-build-${{ inputs.deployment_id }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Mask build token
+        run: echo "::add-mask::${{ inputs.build_token }}"
+
+      - uses: actions/checkout@v4
+        with:
+          path: afd-build
+          sparse-checkout: .github/afd
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build and upload
+        env:
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+          BUILD_TOKEN: ${{ inputs.build_token }}
+          CONTROL_URL: ${{ inputs.control_url }}
+        run: bash afd-build/.github/afd/build.sh
